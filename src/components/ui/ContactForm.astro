@@ -130,7 +130,7 @@
             const isDark = document.documentElement.classList.contains("dark");
             turnstileWidget.setAttribute(
               "data-theme",
-              isDark ? "dark" : "light"
+              isDark ? "dark" : "light",
             );
           }
         };
@@ -266,7 +266,7 @@
 <script>
   const form = document.getElementById("contact-form") as HTMLFormElement;
   const submitButton = document.getElementById(
-    "submit-button"
+    "submit-button",
   ) as HTMLButtonElement;
   const buttonText = document.getElementById("button-text");
 
@@ -309,6 +309,39 @@
     if (buttonText) {
       // @ts-ignore
       buttonText.innerText = translations[currentLang]["sending"];
+    }
+
+    // Email Validation
+    const emailInput = form.elements.namedItem("email") as HTMLInputElement;
+    const emailValue = emailInput?.value?.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailValue || !emailRegex.test(emailValue)) {
+      console.warn("Invalid email address blocked:", emailValue);
+
+      // Reset UI
+      if (submitButton) submitButton.disabled = false;
+      if (buttonText) {
+        const key = buttonText.getAttribute("data-t");
+        // @ts-ignore
+        buttonText.innerText = translations[currentLang][key] || "Send Message";
+      }
+
+      // Show Error
+      form?.classList.add("hidden");
+      errorState?.classList.remove("hidden");
+
+      const msgEl = document.getElementById("error-message");
+      const timeEl = document.getElementById("error-time");
+
+      if (msgEl)
+        msgEl.innerText =
+          currentLang === "de"
+            ? "Bitte geben Sie eine gültige E-Mail-Adresse ein."
+            : "Please enter a valid email address.";
+      if (timeEl) timeEl.innerText = new Date().toLocaleString();
+
+      return; // Stop submission
     }
 
     try {
@@ -393,7 +426,7 @@
       dictationBtn?.classList.remove(
         "text-red-500",
         "animate-pulse",
-        "text-yellow-500"
+        "text-yellow-500",
       );
       dictationBtn?.classList.add("text-slate-400");
     };
