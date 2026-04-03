@@ -10,6 +10,9 @@ import markdoc from '@astrojs/markdoc';
 // https://astro.build/config
 export default defineConfig({
   output: 'server',
+  security: {
+    checkOrigin: false
+  },
   vite: {
     plugins: [tailwindcss()]
   },
