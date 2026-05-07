@@ -23,5 +23,11 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
+# vs code workspace files
+*.code-workspace
+
+# claude code local config
+.claude/
+
 # Local Netlify folder
 .netlify
