@@ -1,0 +1,639 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { createReader } from "@keystatic/core/reader";
+import config from "../../keystatic.config";
+
+const reader = createReader(process.cwd(), config);
+const settings = await reader.singletons.settings.read();
+
+const VIDEO_ID = "zVZONAwS7Ps";
+const VIDEO_URL = `https://youtu.be/${VIDEO_ID}?si=B82MHIRRvjPaUk9x`;
+const THUMBNAIL_URL = `https://i.ytimg.com/vi/${VIDEO_ID}/maxresdefault.jpg`;
+
+const hacks = [
+  { n: 1, time: "06:05", image: "/routine/hack1-thermal-shock.jpg", imageRight: true },
+  { n: 2, time: "06:10", image: "/routine/hack2-sunlight.jpg", imageRight: false },
+  { n: 3, time: "06:20", image: "/routine/hack3-protein.jpg", imageRight: true },
+  { n: 4, time: "06:50", image: "/routine/hack4-fasted-walk.jpg", imageRight: false },
+  { n: 5, time: "07:10", image: "/routine/hack5-cortisol.jpg", imageRight: true },
+];
+
+const timeline = [
+  { time: "06:00", key: "timeline.wake" },
+  { time: "06:05", key: "timeline.cold", hack: 1 },
+  { time: "06:10", key: "timeline.sun", hack: 2 },
+  { time: "06:20", key: "timeline.protein", hack: 3 },
+  { time: "06:50", key: "timeline.walk", hack: 4 },
+  { time: "07:10", key: "timeline.calm", hack: 5 },
+  { time: "07:15", key: "timeline.start" },
+];
+---
+
+<BaseLayout
+  title="Morning Routine — Olaf Klein"
+  description="The 6:00 AM protocol: 5 hacks that force your body into fat-burning mode."
+  socialLinks={settings?.socialLinks || []}
+>
+  <div class="relative overflow-hidden flex-grow">
+    <div
+      class="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#ffffff11_1px,transparent_1px)] [background-size:16px_16px] opacity-[0.4] pointer-events-none"
+    >
+    </div>
+
+    <div class="relative w-full max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-12 lg:py-20">
+      {/* Hero */}
+      <header class="mb-12 lg:mb-16 animate-reveal-up">
+        <p
+          class="text-xs font-bold opacity-40 tracking-[0.3em] mb-4"
+          data-rt="hero.kicker"
+        >
+          Morning Routine
+        </p>
+        <h1
+          class="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05] text-balance"
+          data-rt="hero.title"
+        >
+          The 6:00 AM Protocol — 5 Hacks That Force Your Body into Fat‑Burning Mode
+        </h1>
+        <p
+          class="mt-6 text-lg md:text-xl opacity-75 max-w-3xl leading-relaxed"
+          data-rt="hero.lede"
+        >
+          The first 60 minutes after you wake up decide whether your body burns
+          fat or stores it for the next 24 hours. Within 45 minutes of waking,
+          three hormones can slam the fat‑burning door shut. These 5 morning
+          hacks keep it open for 6 hours instead.
+        </p>
+
+        {/* Stats badges */}
+        <div class="mt-8 flex flex-wrap gap-2 text-xs font-bold tracking-wider">
+          <span
+            class="inline-flex items-center gap-2 px-3 py-2 rounded-full border border-[var(--border-color)] bg-slate-100/60 dark:bg-white/5"
+          >
+            <span class="text-primary">⏱</span>
+            <span data-rt="badge.duration">75 MIN TOTAL</span>
+          </span>
+          <span
+            class="inline-flex items-center gap-2 px-3 py-2 rounded-full border border-[var(--border-color)] bg-slate-100/60 dark:bg-white/5"
+          >
+            <span class="text-primary">⚡</span>
+            <span data-rt="badge.window">06:00 → 07:15</span>
+          </span>
+          <span
+            class="inline-flex items-center gap-2 px-3 py-2 rounded-full border border-[var(--border-color)] bg-slate-100/60 dark:bg-white/5"
+          >
+            <span class="text-primary">🧬</span>
+            <span data-rt="badge.science">HORMONE‑DRIVEN</span>
+          </span>
+        </div>
+      </header>
+
+      {/* Video card */}
+      <a
+        href={VIDEO_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="block group relative rounded-2xl overflow-hidden border border-[var(--border-color)] shadow-xl mb-16 animate-reveal-in"
+        aria-label="Watch on YouTube"
+      >
+        <div class="relative aspect-video bg-slate-100 dark:bg-white/5">
+          <img
+            src={THUMBNAIL_URL}
+            alt="Video thumbnail"
+            class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/30">
+          </div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div
+              class="flex items-center justify-center w-20 h-20 md:w-24 md:h-24 rounded-full bg-[#FF0000] text-white shadow-2xl transition-transform duration-200 group-hover:scale-110"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="w-10 h-10 md:w-12 md:h-12 ml-1"
+              >
+                <path d="M8 5v14l11-7z"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-4">
+            <p
+              class="text-white text-sm md:text-base font-bold drop-shadow-md max-w-md"
+              data-rt="video.byline"
+            >
+              LazyFit Science · 15 min · "If You Have BELLY FAT Do These 5 Morning Hacks"
+            </p>
+            <span
+              class="shrink-0 inline-flex items-center gap-2 px-4 py-2 bg-black/70 backdrop-blur-sm text-white text-sm font-bold rounded-lg whitespace-nowrap"
+            >
+              <span data-rt="video.cta">Watch on YouTube</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      {/* Why mornings */}
+      <section
+        class="rounded-2xl border-l-4 border-primary bg-primary/5 dark:bg-primary/10 p-6 md:p-8 mb-16"
+      >
+        <h2
+          class="text-xl md:text-2xl font-bold mb-3 text-primary"
+          data-rt="why.heading"
+        >
+          Why mornings decide everything
+        </h2>
+        <p class="text-base md:text-lg leading-relaxed" data-rt="why.body">
+          Every morning your body makes a metabolic decision: burn fat for the
+          next 24 hours, or store it. 99% of people accidentally flip the wrong
+          switch within 45 minutes of waking — without ever knowing the switch
+          exists. The five hacks below flip it the other way, in chronological
+          order.
+        </p>
+      </section>
+
+      {/* Hacks */}
+      {
+        hacks.map((h) => (
+          <section class="mb-16 lg:mb-20 animate-reveal-up">
+            <div class="flex items-center gap-4 mb-8 pb-4 border-b border-[var(--border-color)]">
+              <span class="text-3xl md:text-4xl font-black text-primary leading-none tabular-nums">
+                {h.time}
+              </span>
+              <h2
+                class="text-xl md:text-2xl lg:text-3xl font-bold tracking-tight"
+                data-rt={`hack${h.n}.heading`}
+              />
+            </div>
+            <div
+              class={`grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start ${h.imageRight ? "" : "lg:[&>*:first-child]:order-2"}`}
+            >
+              <div class="space-y-5">
+                <h3
+                  class="text-lg md:text-xl lg:text-2xl font-bold text-primary leading-snug text-balance"
+                  data-rt={`hack${h.n}.title`}
+                />
+                <p
+                  class="text-base md:text-lg opacity-85 leading-relaxed"
+                  data-rt={`hack${h.n}.body`}
+                />
+                <p
+                  class="text-base md:text-lg opacity-85 leading-relaxed"
+                  data-rt={`hack${h.n}.body2`}
+                />
+                <div
+                  class="rounded-xl border border-[var(--border-color)] bg-slate-100/70 dark:bg-white/5 p-5"
+                >
+                  <p class="text-xs font-bold tracking-[0.2em] uppercase text-primary mb-2">
+                    <span data-rt="protocol.label">Protocol</span>
+                  </p>
+                  <p
+                    class="text-base md:text-lg leading-relaxed"
+                    data-rt={`hack${h.n}.protocol`}
+                  />
+                </div>
+              </div>
+              <div class="lg:sticky lg:top-8">
+                <img
+                  src={h.image}
+                  alt={`Hack ${h.n}`}
+                  loading="lazy"
+                  class="w-full rounded-2xl border border-[var(--border-color)] shadow-lg"
+                />
+              </div>
+            </div>
+          </section>
+        ))
+      }
+
+      {/* Complete morning timeline */}
+      <section class="mb-16 lg:mb-20 animate-reveal-up">
+        <h2
+          class="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight mb-3"
+          data-rt="timeline.heading"
+        >
+          The Complete Morning Protocol
+        </h2>
+        <p
+          class="text-base md:text-lg opacity-75 mb-8 max-w-2xl"
+          data-rt="timeline.lede"
+        >
+          75 minutes. Five hacks. Every step in chronological order — print it,
+          screenshot it, do it tomorrow.
+        </p>
+        <ol class="relative space-y-4 pl-8 border-l-2 border-[var(--border-color)]">
+          {
+            timeline.map((step) => (
+              <li class="relative">
+                <span class="absolute -left-[2.4rem] top-2 flex items-center justify-center w-5 h-5 rounded-full bg-primary text-white text-[10px] font-black ring-4 ring-[var(--bg-color)]">
+                  {step.hack ?? "•"}
+                </span>
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-5 py-1">
+                  <span class="text-xl md:text-2xl font-black text-primary tabular-nums shrink-0 w-24">
+                    {step.time}
+                  </span>
+                  <span
+                    class="text-base md:text-lg leading-relaxed"
+                    data-rt={step.key}
+                  />
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      {/* Closing */}
+      <section class="mb-12 animate-reveal-up">
+        <div
+          class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center"
+        >
+          <div class="space-y-4">
+            <h2
+              class="text-2xl md:text-3xl font-bold tracking-tight"
+              data-rt="closing.heading"
+            >
+              Better mornings beat more discipline
+            </h2>
+            <p
+              class="text-base md:text-lg opacity-85 leading-relaxed"
+              data-rt="closing.body"
+            >
+              No gym membership. No supplements. No starvation. No suffering.
+              You're not fighting your biology — you're using it. Five hacks,
+              automated, every morning. The results are inevitable.
+            </p>
+            <p
+              class="text-sm opacity-60 italic leading-relaxed"
+              data-rt="closing.disclaimer"
+            >
+              This page summarises a YouTube video by LazyFit Science for
+              personal reference. It is not medical advice — talk to your
+              doctor before changing your diet, exercise or sleep routine.
+            </p>
+          </div>
+          <div>
+            <img
+              src="/routine/closing.jpg"
+              alt="No gym, no supplements, no starvation, no suffering"
+              loading="lazy"
+              class="w-full rounded-2xl border border-[var(--border-color)] shadow-lg"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Source footer */}
+      <footer
+        class="mt-12 pt-8 border-t border-[var(--border-color)] text-center text-sm opacity-50"
+      >
+        <p data-rt="footer.source">
+          Source extracted with /watch — frames + transcript by Claude Code.
+        </p>
+      </footer>
+    </div>
+  </div>
+
+  {/* Translations */}
+  <script is:inline>
+    (function () {
+      const T = {
+        en: {
+          "hero.kicker": "Morning Routine",
+          "hero.title":
+            "The 6:00 AM Protocol — 5 Hacks That Force Your Body into Fat‑Burning Mode",
+          "hero.lede":
+            "The first 60 minutes after you wake up decide whether your body burns fat or stores it for the next 24 hours. Within 45 minutes of waking, three hormones can slam the fat‑burning door shut. These 5 morning hacks keep it open for 6 hours instead.",
+          "badge.duration": "75 MIN TOTAL",
+          "badge.window": "06:00 → 07:15",
+          "badge.science": "HORMONE‑DRIVEN",
+          "video.byline":
+            'LazyFit Science · 15 min · "If You Have BELLY FAT Do These 5 Morning Hacks"',
+          "video.cta": "Watch on YouTube",
+          "why.heading": "Why mornings decide everything",
+          "why.body":
+            "Every morning your body makes a metabolic decision: burn fat for the next 24 hours, or store it. 99% of people accidentally flip the wrong switch within 45 minutes of waking — without ever knowing the switch exists. The five hacks below flip it the other way, in chronological order.",
+          "protocol.label": "Protocol",
+
+          "hack1.heading": "Hack 1 — Thermal Shock",
+          "hack1.title": "Cold activates brown fat. Brown fat burns belly fat.",
+          "hack1.body":
+            "Right after waking, your metabolic rate is at its lowest point of the day. Body temperature has dropped overnight, circulation is sluggish, mitochondria are barely online. Most people seek comfort — warm shower, hot coffee, cozy blanket — and that comfort tells the body to keep fat in storage.",
+          "hack1.body2":
+            "30–60 seconds of cold within 5 minutes of waking activates brown fat tissue. Brown fat burns white fat (the kind on your belly) to produce heat — a process called thermogenesis. Cold also triggers norepinephrine, which directly breaks down fat cells and gives you clean energy without coffee jitters.",
+          "hack1.protocol":
+            "Turn the shower to cold — not lukewarm. 30 to 60 seconds is enough. Aim the water at your upper back and chest where brown fat is concentrated. Effect: metabolic rate raised 15–30% for the next 4 to 6 hours. Not extreme. Not an ice bath. Just uncomfortable.",
+
+          "hack2.heading": "Hack 2 — Sunlight Synchronization",
+          "hack2.title": "Reset your master clock with light, not coffee.",
+          "hack2.body":
+            "Your circadian rhythm controls when you're hungry, when you have energy, when you burn fat, when you store it, when you sleep. If this clock is broken, everything is broken — sugar cravings at night, exhaustion during the day, fat storage no matter what you eat.",
+          "hack2.body2":
+            "The only thing that properly sets the clock is natural sunlight on your retinas. It travels to the suprachiasmatic nucleus — your master clock — and resets it for the day. Studies show people who get morning sunlight have lower BMI, better sleep, and less belly fat than people who don't.",
+          "hack2.protocol":
+            "Step outside within 30 minutes of waking. 5 to 10 minutes. No sunglasses, no window glass — direct sunlight into your eyes (don't stare at the sun, just face it). Free, takes nothing, sets cortisol, melatonin, hunger hormones and metabolism for the entire day.",
+
+          "hack3.heading": "Hack 3 — Protein Frontload",
+          "hack3.title":
+            "Eat carbs first and you've locked your fat away for the day.",
+          "hack3.body":
+            "Cereal, toast, oatmeal, fruit — the typical breakfast spikes blood sugar, which spikes insulin, the master fat‑storage hormone. While insulin is high, fat burning is impossible. You've just turned the key on your fat for the next 8 hours.",
+          "hack3.body2":
+            "Lead with 30–40 g of protein and you flip the script. Protein triggers glucagon (the opposite of insulin — it releases stored energy). It has the highest thermic effect of any macro: your body burns about 30% of the calories just digesting it. And it crushes ghrelin, the hunger hormone, so you're not starving by 10 AM.",
+          "hack3.protocol":
+            "Within 30 minutes of waking: 4 eggs, or a protein shake with Greek yogurt, or leftover chicken — anything that hits 30 to 40 grams. No carbs yet. No fruit. No toast. People who do this effortlessly eat 400–500 fewer calories per day, because they're simply not hungry.",
+
+          "hack4.heading": "Hack 4 — Fasted Movement Window",
+          "hack4.title":
+            "Cardio at the wrong time burns sugar. At the right time, it burns belly fat.",
+          "hack4.body":
+            "When you exercise fasted, insulin is at rock bottom and your glycogen stores are depleted from sleeping. Your body has nowhere else to turn — it's forced to burn fat for fuel. Studies show fasted cardio burns up to 20% more fat than fed cardio.",
+          "hack4.body2":
+            "Critical caveat: keep the intensity LOW. High intensity triggers cortisol, and cortisol stores belly fat. You're not doing HIIT, you're not sprinting. Heart rate stays around 120–130 bpm — the fat‑burning zone — while cortisol stays calm.",
+          "hack4.protocol":
+            "20 minutes, low‑intensity, fasted: a walk, a slow jog, or an easy bike ride. Don't eat carbs before — you want to stay in fat‑burning mode. The metabolic benefits continue for hours afterward.",
+
+          "hack5.heading": "Hack 5 — Cortisol Kill Switch",
+          "hack5.title": "Don't touch your phone for the first 60 minutes.",
+          "hack5.body":
+            "Within 60 seconds of grabbing your phone — Instagram, email, news, comparisons, anxieties — your stress is through the roof. Heart rate climbs, breathing shortens, your mind starts racing. You've just triggered a massive cortisol spike, and cortisol is belly fat's best friend.",
+          "hack5.body2":
+            "When cortisol is high, your body thinks it's in danger — like it's being chased by a predator. Its response: store belly fat as emergency energy. Your morning anxiety is literally programming your body to hold on to fat.",
+          "hack5.protocol":
+            "No phone for the first 60 minutes — no social media, no email, no news, no texts. Replace it with 5 minutes of calm: meditation, deep breathing, journaling, stretching, or just silence. Five minutes of deep breathing drops cortisol by 25%. Not an hour. Not a monk. Five minutes.",
+
+          "timeline.heading": "The Complete Morning Protocol",
+          "timeline.lede":
+            "75 minutes. Five hacks. Every step in chronological order — print it, screenshot it, do it tomorrow.",
+          "timeline.wake": "Wake up. Do not touch your phone.",
+          "timeline.cold": "Cold shower, 30–60 seconds.",
+          "timeline.sun": "Outside in direct sunlight, 5–10 minutes (no sunglasses).",
+          "timeline.protein":
+            "30–40 g of protein. No carbs, no fruit, no toast yet.",
+          "timeline.walk":
+            "20‑minute fasted walk at low intensity (heart rate 120–130).",
+          "timeline.calm":
+            "5 minutes of calm — silence, deep breathing, stretching.",
+          "timeline.start": "Phone allowed. Start your day.",
+
+          "closing.heading": "Better mornings beat more discipline",
+          "closing.body":
+            "No gym membership. No supplements. No starvation. No suffering. You're not fighting your biology — you're using it. Five hacks, automated, every morning. The results are inevitable.",
+          "closing.disclaimer":
+            "This page summarises a YouTube video by LazyFit Science for personal reference. It is not medical advice — talk to your doctor before changing your diet, exercise or sleep routine.",
+
+          "footer.source":
+            "Source extracted with /watch — frames + transcript by Claude Code.",
+        },
+
+        de: {
+          "hero.kicker": "Morgenroutine",
+          "hero.title":
+            "Das 6:00‑Uhr‑Protokoll — 5 Hacks, die deinen Körper in den Fettverbrennungs­modus zwingen",
+          "hero.lede":
+            "Die ersten 60 Minuten nach dem Aufstehen entscheiden, ob dein Körper die nächsten 24 Stunden Fett verbrennt oder einlagert. Innerhalb von 45 Minuten können drei Hormone die Fettverbrennung komplett abschalten. Diese 5 Morgen‑Hacks halten sie stattdessen 6 Stunden offen.",
+          "badge.duration": "75 MIN GESAMT",
+          "badge.window": "06:00 → 07:15",
+          "badge.science": "HORMON­GESTEUERT",
+          "video.byline":
+            "LazyFit Science · 15 Min · „If You Have BELLY FAT Do These 5 Morning Hacks“",
+          "video.cta": "Auf YouTube ansehen",
+          "why.heading": "Warum der Morgen alles entscheidet",
+          "why.body":
+            "Jeden Morgen trifft dein Körper eine Stoffwechsel‑Entscheidung: die nächsten 24 Stunden Fett verbrennen – oder einlagern. 99 % der Menschen kippen versehentlich den falschen Schalter innerhalb der ersten 45 Minuten – ohne zu wissen, dass es ihn überhaupt gibt. Die fünf Hacks unten kippen ihn in die richtige Richtung, in chronologischer Reihenfolge.",
+          "protocol.label": "Protokoll",
+
+          "hack1.heading": "Hack 1 — Kälteschock",
+          "hack1.title":
+            "Kälte aktiviert braunes Fett. Braunes Fett verbrennt Bauchfett.",
+          "hack1.body":
+            "Direkt nach dem Aufwachen ist dein Stoffwechsel am Tiefpunkt. Die Körpertemperatur ist über Nacht gefallen, der Kreislauf träge, die Mitochondrien laufen kaum. Die meisten Menschen suchen Komfort – warme Dusche, heißer Kaffee, kuschelige Decke – und genau dieser Komfort signalisiert dem Körper, das Fett gespeichert zu lassen.",
+          "hack1.body2":
+            "30–60 Sekunden Kälte innerhalb von 5 Minuten nach dem Aufstehen aktivieren das braune Fettgewebe. Braunes Fett verbrennt weißes Fett (das an deinem Bauch), um Wärme zu erzeugen – die sogenannte Thermogenese. Kälte triggert außerdem Noradrenalin, das Fettzellen direkt aufbricht und dir saubere Energie ohne Kaffee‑Zittern liefert.",
+          "hack1.protocol":
+            "Dusche eiskalt – nicht lauwarm. 30 bis 60 Sekunden reichen. Halte den Strahl auf den oberen Rücken und die Brust, wo das braune Fett sitzt. Effekt: Stoffwechsel +15–30 % für die nächsten 4 bis 6 Stunden. Kein Extrem. Kein Eisbad. Einfach nur unangenehm.",
+
+          "hack2.heading": "Hack 2 — Lichtsynchronisation",
+          "hack2.title":
+            "Stell deine innere Uhr mit Licht, nicht mit Kaffee.",
+          "hack2.body":
+            "Dein circadianer Rhythmus steuert, wann du Hunger hast, wann du Energie hast, wann du Fett verbrennst, wann du es einlagerst, wann du schläfst. Ist diese Uhr kaputt, ist alles kaputt – Zucker‑Heißhunger nachts, Erschöpfung am Tag, Fetteinlagerung egal was du isst.",
+          "hack2.body2":
+            "Nur natürliches Sonnenlicht auf der Netzhaut stellt diese Uhr richtig. Es gelangt zum Nucleus suprachiasmaticus – deiner Master‑Uhr – und setzt sie für den Tag zurück. Studien zeigen: Menschen mit Morgensonnenlicht haben einen niedrigeren BMI, besseren Schlaf und weniger Bauchfett als Menschen ohne.",
+          "hack2.protocol":
+            "Geh innerhalb von 30 Minuten nach dem Aufstehen ins Freie. 5 bis 10 Minuten. Keine Sonnenbrille, kein Fensterglas dazwischen – direktes Sonnenlicht in die Augen (nicht in die Sonne starren, einfach nur in ihre Richtung blicken). Kostet nichts und stellt Cortisol, Melatonin, Hungerhormone und Stoffwechsel für den ganzen Tag.",
+
+          "hack3.heading": "Hack 3 — Eiweiß zuerst",
+          "hack3.title":
+            "Wer morgens Kohlenhydrate isst, sperrt sein Fett für den Tag weg.",
+          "hack3.body":
+            "Müsli, Toast, Haferflocken, Obst – das typische Frühstück lässt den Blutzucker hochschnellen, dann das Insulin, das Master‑Speicherhormon für Fett. Solange Insulin hoch ist, ist Fettverbrennung unmöglich. Du hast dein Fett gerade für die nächsten 8 Stunden weggeschlossen.",
+          "hack3.body2":
+            "30–40 g Eiweiß zuerst – und das Spiel dreht sich. Eiweiß triggert Glucagon (das Gegenteil von Insulin – es setzt gespeicherte Energie frei). Es hat den höchsten thermischen Effekt aller Makros: dein Körper verbrennt etwa 30 % der Kalorien allein bei der Verdauung. Und es drückt Ghrelin, das Hungerhormon, so dass du um 10 Uhr nicht halb verhungert bist.",
+          "hack3.protocol":
+            "Innerhalb von 30 Minuten nach dem Aufwachen: 4 Eier, ein Protein‑Shake mit griechischem Joghurt, oder Hähnchen‑Reste – egal was, Hauptsache 30 bis 40 Gramm. Noch keine Kohlenhydrate. Kein Obst. Kein Toast. Wer das macht, isst täglich mühelos 400–500 kcal weniger – einfach weil kein Hunger da ist.",
+
+          "hack4.heading": "Hack 4 — Bewegung im Nüchternzustand",
+          "hack4.title":
+            "Cardio zur falschen Zeit verbrennt Zucker. Zur richtigen Zeit verbrennt es Bauchfett.",
+          "hack4.body":
+            "Beim Sport im Nüchternzustand ist Insulin am Tiefpunkt und die Glykogenspeicher sind nach dem Schlaf leer. Dein Körper hat keine Wahl – er muss Fett verbrennen. Studien zeigen: nüchternes Cardio verbrennt bis zu 20 % mehr Fett als Cardio nach dem Essen.",
+          "hack4.body2":
+            "Wichtige Einschränkung: Halte die Intensität NIEDRIG. Hohe Intensität triggert Cortisol – und Cortisol speichert Bauchfett. Kein HIIT, keine Sprints. Puls bleibt um 120–130 Schläge/Minute – die Fettverbrennungs­zone – während Cortisol ruhig bleibt.",
+          "hack4.protocol":
+            "20 Minuten, niedrige Intensität, nüchtern: ein Spaziergang, ein lockerer Trab, eine entspannte Radtour. Vorher keine Kohlenhydrate – du willst im Fettverbrennungs­modus bleiben. Die Stoffwechsel‑Vorteile halten danach noch Stunden an.",
+
+          "hack5.heading": "Hack 5 — Cortisol‑Killschalter",
+          "hack5.title":
+            "Rühr dein Handy in den ersten 60 Minuten nicht an.",
+          "hack5.body":
+            "Innerhalb von 60 Sekunden, nachdem du dein Handy in der Hand hast – Instagram, Mails, News, Vergleiche, Sorgen – ist dein Stresslevel durch die Decke. Der Puls steigt, die Atmung wird flach, der Kopf rast. Du hast gerade einen massiven Cortisol‑Spike ausgelöst – und Cortisol ist der beste Freund von Bauchfett.",
+          "hack5.body2":
+            "Bei hohem Cortisol denkt der Körper, er sei in Gefahr – als würde er von einem Raubtier gejagt. Seine Antwort: Bauchfett als Notreserve einlagern. Deine morgendliche Unruhe programmiert deinen Körper buchstäblich darauf, am Fett festzuhalten.",
+          "hack5.protocol":
+            "Kein Handy in den ersten 60 Minuten – keine Social Media, keine Mails, keine News, keine Nachrichten. Ersetze es durch 5 Minuten Ruhe: Meditation, tiefe Atmung, Journaling, Dehnen oder einfach Stille. 5 Minuten tiefes Atmen senken Cortisol um 25 %. Keine Stunde. Kein Mönch. Fünf Minuten.",
+
+          "timeline.heading": "Das komplette Morgen‑Protokoll",
+          "timeline.lede":
+            "75 Minuten. Fünf Hacks. Jeder Schritt in chronologischer Reihenfolge – ausdrucken, screenshotten, morgen früh starten.",
+          "timeline.wake": "Aufwachen. Handy nicht anrühren.",
+          "timeline.cold": "Kalte Dusche, 30–60 Sekunden.",
+          "timeline.sun":
+            "Raus ins direkte Sonnenlicht, 5–10 Minuten (ohne Sonnenbrille).",
+          "timeline.protein":
+            "30–40 g Eiweiß. Noch keine Kohlenhydrate, kein Obst, kein Toast.",
+          "timeline.walk":
+            "20‑minütiger nüchterner Spaziergang bei niedriger Intensität (Puls 120–130).",
+          "timeline.calm":
+            "5 Minuten Ruhe — Stille, tiefe Atmung, Dehnen.",
+          "timeline.start":
+            "Handy erlaubt. Tag starten.",
+
+          "closing.heading":
+            "Bessere Morgen schlagen mehr Disziplin",
+          "closing.body":
+            "Kein Fitness‑Studio. Keine Nahrungsergänzungen. Keine Hungerkur. Kein Leiden. Du kämpfst nicht gegen deine Biologie – du nutzt sie. Fünf Hacks, automatisiert, jeden Morgen. Die Ergebnisse sind unvermeidlich.",
+          "closing.disclaimer":
+            "Diese Seite fasst ein YouTube‑Video von LazyFit Science zur persönlichen Referenz zusammen. Sie ist keine medizinische Beratung – sprich mit deinem Arzt, bevor du deine Ernährung, dein Training oder deinen Schlaf umstellst.",
+
+          "footer.source":
+            "Quelle extrahiert mit /watch — Frames und Transkript via Claude Code.",
+        },
+
+        es: {
+          "hero.kicker": "Rutina matutina",
+          "hero.title":
+            "El protocolo de las 6:00 — 5 trucos que obligan a tu cuerpo a quemar grasa",
+          "hero.lede":
+            "Los primeros 60 minutos después de despertar deciden si tu cuerpo quema grasa o la almacena durante las próximas 24 horas. En menos de 45 minutos, tres hormonas pueden cerrar de golpe la puerta a la quema de grasa. Estos 5 trucos matutinos la mantienen abierta 6 horas en su lugar.",
+          "badge.duration": "75 MIN EN TOTAL",
+          "badge.window": "06:00 → 07:15",
+          "badge.science": "BASADO EN HORMONAS",
+          "video.byline":
+            'LazyFit Science · 15 min · "If You Have BELLY FAT Do These 5 Morning Hacks"',
+          "video.cta": "Ver en YouTube",
+          "why.heading": "Por qué la mañana lo decide todo",
+          "why.body":
+            "Cada mañana tu cuerpo toma una decisión metabólica: quemar grasa durante las próximas 24 horas o almacenarla. El 99 % de las personas accionan sin querer el interruptor equivocado dentro de los 45 minutos posteriores a despertar — sin saber siquiera que ese interruptor existe. Los cinco trucos siguientes lo accionan en el sentido correcto, en orden cronológico.",
+          "protocol.label": "Protocolo",
+
+          "hack1.heading": "Truco 1 — Choque térmico",
+          "hack1.title":
+            "El frío activa la grasa parda. La grasa parda quema la grasa abdominal.",
+          "hack1.body":
+            "Recién despierto, tu tasa metabólica está en su punto más bajo del día. La temperatura corporal ha bajado durante la noche, la circulación va lenta, las mitocondrias apenas están encendidas. La mayoría busca confort — ducha caliente, café caliente, manta acogedora — y ese confort le dice al cuerpo que mantenga la grasa guardada.",
+          "hack1.body2":
+            "De 30 a 60 segundos de frío en los primeros 5 minutos tras despertar activan el tejido adiposo pardo. La grasa parda quema grasa blanca (la del abdomen) para producir calor — un proceso llamado termogénesis. El frío también dispara la noradrenalina, que rompe directamente las células grasas y te da energía limpia sin los nervios del café.",
+          "hack1.protocol":
+            "Pon la ducha en frío — no en tibio. Bastan 30 a 60 segundos. Apunta el agua a la parte alta de la espalda y al pecho, donde se concentra la grasa parda. Efecto: tasa metabólica entre un 15 y un 30 % más alta durante las siguientes 4 a 6 horas. Nada extremo. Nada de baño de hielo. Solo incómodo.",
+
+          "hack2.heading": "Truco 2 — Sincronización con la luz solar",
+          "hack2.title":
+            "Reinicia tu reloj maestro con luz, no con café.",
+          "hack2.body":
+            "Tu ritmo circadiano controla cuándo tienes hambre, cuándo tienes energía, cuándo quemas grasa, cuándo la almacenas, cuándo duermes. Si ese reloj está roto, todo está roto — antojos de azúcar por la noche, agotamiento de día, almacenamiento de grasa comas lo que comas.",
+          "hack2.body2":
+            "Lo único que ajusta correctamente ese reloj es la luz solar natural sobre la retina. Viaja al núcleo supraquiasmático — tu reloj maestro — y lo reinicia cada día. Los estudios muestran que quienes reciben luz solar matutina tienen menor IMC, mejor sueño y menos grasa abdominal que quienes no.",
+          "hack2.protocol":
+            "Sal al exterior en los 30 minutos posteriores a despertar. De 5 a 10 minutos. Sin gafas de sol y sin cristal de por medio — luz solar directa a los ojos (no mires al sol, simplemente oriéntate hacia él). Es gratis, no cuesta nada y ajusta cortisol, melatonina, hormonas del hambre y metabolismo durante todo el día.",
+
+          "hack3.heading": "Truco 3 — Carga de proteína",
+          "hack3.title":
+            "Si empiezas con carbohidratos, ya has cerrado la grasa con llave todo el día.",
+          "hack3.body":
+            "Cereales, tostadas, avena, fruta — el desayuno típico dispara el azúcar en sangre y, con él, la insulina, la hormona maestra del almacenamiento de grasa. Mientras la insulina esté alta, quemar grasa es imposible. Acabas de echarle el cerrojo a tu grasa durante las próximas 8 horas.",
+          "hack3.body2":
+            "Empieza con 30–40 g de proteína y le das la vuelta a la tortilla. La proteína dispara el glucagón (lo contrario de la insulina — libera energía almacenada). Tiene el mayor efecto térmico de todos los macros: el cuerpo quema cerca del 30 % de las calorías solo digiriéndola. Y aplasta la grelina, la hormona del hambre, así que no llegas a las 10 muerto de hambre.",
+          "hack3.protocol":
+            "En los 30 minutos posteriores a despertar: 4 huevos, un batido de proteína con yogur griego o pollo de la noche anterior — lo que sea, mientras llegues a 30‑40 gramos. Aún sin carbohidratos. Sin fruta. Sin tostadas. Quien lo hace consume sin esfuerzo de 400 a 500 kcal menos al día — porque simplemente no tiene hambre.",
+
+          "hack4.heading": "Truco 4 — Movimiento en ayunas",
+          "hack4.title":
+            "Cardio en mal momento quema azúcar. En el momento adecuado, quema grasa abdominal.",
+          "hack4.body":
+            "Cuando entrenas en ayunas, la insulina está por los suelos y las reservas de glucógeno están vacías tras dormir. El cuerpo no tiene a dónde acudir — se ve obligado a quemar grasa como combustible. Los estudios muestran que el cardio en ayunas quema hasta un 20 % más de grasa que el cardio después de comer.",
+          "hack4.body2":
+            "Salvedad clave: mantén la intensidad BAJA. La intensidad alta dispara cortisol — y el cortisol almacena grasa abdominal. Nada de HIIT, nada de sprints. Frecuencia cardíaca alrededor de 120–130 ppm — la zona quemagrasa — mientras el cortisol se mantiene tranquilo.",
+          "hack4.protocol":
+            "20 minutos, baja intensidad, en ayunas: caminar, trotar suave o ir tranquilo en bici. Sin carbohidratos antes — quieres seguir en modo quemagrasa. Los beneficios metabólicos siguen activos durante horas después.",
+
+          "hack5.heading": "Truco 5 — Interruptor del cortisol",
+          "hack5.title":
+            "No toques el móvil durante los primeros 60 minutos.",
+          "hack5.body":
+            "En 60 segundos desde que coges el móvil — Instagram, correos, noticias, comparaciones, ansiedades — tu estrés está por las nubes. El pulso sube, la respiración se vuelve corta, la mente se acelera. Acabas de provocar un pico enorme de cortisol — y el cortisol es el mejor amigo de la grasa abdominal.",
+          "hack5.body2":
+            "Cuando el cortisol está alto, el cuerpo cree que está en peligro — como si lo persiguiera un depredador. Su respuesta: almacenar grasa abdominal como energía de emergencia. Tu ansiedad matutina está literalmente programando a tu cuerpo para aferrarse a la grasa.",
+          "hack5.protocol":
+            "Nada de móvil en los primeros 60 minutos — ni redes sociales, ni correos, ni noticias, ni mensajes. Sustitúyelo por 5 minutos de calma: meditación, respiración profunda, journaling, estiramientos o simplemente silencio. Cinco minutos de respiración profunda bajan el cortisol un 25 %. Ni una hora. Ni hacerse monje. Cinco minutos.",
+
+          "timeline.heading": "El protocolo matutino completo",
+          "timeline.lede":
+            "75 minutos. Cinco trucos. Cada paso en orden cronológico — imprímelo, hazle captura, ponlo en marcha mañana.",
+          "timeline.wake": "Despertar. No tocar el móvil.",
+          "timeline.cold": "Ducha fría, 30–60 segundos.",
+          "timeline.sun":
+            "Salir a la luz solar directa, 5–10 minutos (sin gafas de sol).",
+          "timeline.protein":
+            "30–40 g de proteína. Aún sin carbohidratos, ni fruta, ni tostadas.",
+          "timeline.walk":
+            "Caminata de 20 minutos en ayunas, baja intensidad (pulso 120–130).",
+          "timeline.calm":
+            "5 minutos de calma — silencio, respiración profunda, estiramientos.",
+          "timeline.start": "Móvil permitido. Empieza el día.",
+
+          "closing.heading":
+            "Mañanas mejores ganan a más disciplina",
+          "closing.body":
+            "Nada de gimnasio. Nada de suplementos. Nada de inanición. Nada de sufrimiento. No estás luchando contra tu biología — la estás aprovechando. Cinco trucos, automatizados, cada mañana. Los resultados son inevitables.",
+          "closing.disclaimer":
+            "Esta página resume un vídeo de YouTube de LazyFit Science a modo de referencia personal. No es asesoramiento médico — habla con tu médico antes de cambiar tu dieta, tu ejercicio o tu rutina de sueño.",
+
+          "footer.source":
+            "Fuente extraída con /watch — frames + transcripción a cargo de Claude Code.",
+        },
+      };
+
+      const SUPPORTED = ["de", "en", "es"];
+      const PAGE_TITLE = {
+        de: "Morgenroutine — Olaf Klein",
+        en: "Morning Routine — Olaf Klein",
+        es: "Rutina matutina — Olaf Klein",
+      };
+
+      function hashLang() {
+        const h = location.hash.slice(1).toLowerCase();
+        return SUPPORTED.includes(h) ? h : null;
+      }
+
+      function pickLang() {
+        const fromHash = hashLang();
+        if (fromHash) return fromHash;
+        const stored = localStorage.getItem("routineLang");
+        if (stored && SUPPORTED.includes(stored)) return stored;
+        const globalLang = localStorage.getItem("lang");
+        if (globalLang && SUPPORTED.includes(globalLang)) return globalLang;
+        const browser = (navigator.language || "en").slice(0, 2);
+        return SUPPORTED.includes(browser) ? browser : "en";
+      }
+
+      function apply(lang) {
+        const dict = T[lang] || T.en;
+        document.querySelectorAll("[data-rt]").forEach((el) => {
+          const key = el.getAttribute("data-rt");
+          if (dict[key]) el.innerText = dict[key];
+        });
+        document.documentElement.setAttribute("lang", lang);
+        if (PAGE_TITLE[lang]) document.title = PAGE_TITLE[lang];
+      }
+
+      const initial = pickLang();
+      const run = () => apply(initial);
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", run);
+      } else {
+        run();
+      }
+
+      window.addEventListener("lang-changed", (e) => {
+        if (SUPPORTED.includes(e.detail)) apply(e.detail);
+      });
+    })();
+  </script>
+</BaseLayout>

@@ -73,43 +73,97 @@
     "nav-docs-link"
   ) as HTMLAnchorElement;
 
+  // /routine is the only sub-page that supports Spanish.
+  const isRoutinePage =
+    window.location.pathname === "/routine" ||
+    window.location.pathname.startsWith("/routine/");
+
+  // Languages the toggle cycles through on this page.
+  const supportedLangs: string[] = isRoutinePage
+    ? ["de", "en", "es"]
+    : ["de", "en"];
+
+  // Storage key: routine has its own so picking "es" doesn't leak to other pages.
+  const langStorageKey: string = isRoutinePage ? "routineLang" : "lang";
+
   const updateLangUI = (lang: string) => {
     if (langToggleBtn)
       langToggleBtn.innerText = lang.charAt(0).toUpperCase() + lang.slice(1);
     if (navDocsLink) {
-      navDocsLink.innerText = lang === "de" ? "Dokumentation" : "Documentation";
-      navDocsLink.href = `/docs/${lang}/intro`;
+      // Docs only exists in de/en — clamp anything else to en.
+      const docsLang = lang === "de" ? "de" : "en";
+      navDocsLink.innerText =
+        docsLang === "de" ? "Dokumentation" : "Documentation";
+      navDocsLink.href = `/docs/${docsLang}/intro`;
     }
   };
 
-  // Initial Language Selection
-  let currentLang = localStorage.getItem("lang");
-  if (!currentLang) {
+  // On /routine, /routine#de | #en | #es deep-links to a language (case-insensitive).
+  const hashLang = (): string | null => {
+    if (!isRoutinePage) return null;
+    const h = window.location.hash.slice(1).toLowerCase();
+    return supportedLangs.includes(h) ? h : null;
+  };
+
+  const pickInitialLang = (): string => {
+    const fromHash = hashLang();
+    if (fromHash) return fromHash;
+    const stored = localStorage.getItem(langStorageKey);
+    if (stored && supportedLangs.includes(stored)) return stored;
+    // Routine: fall back to global `lang` if it's a supported value there.
+    if (isRoutinePage) {
+      const globalLang = localStorage.getItem("lang");
+      if (globalLang && supportedLangs.includes(globalLang)) return globalLang;
+    }
     const browserLang = navigator.language.split("-")[0];
-    currentLang = browserLang === "de" ? "de" : "en";
-    localStorage.setItem("lang", currentLang);
+    return supportedLangs.includes(browserLang) ? browserLang : "en";
+  };
+
+  let currentLang = pickInitialLang();
+  // Persist only when the choice is local (stored / browser). Hash links shouldn't
+  // overwrite a visitor's previous preference.
+  if (!hashLang() && currentLang !== localStorage.getItem(langStorageKey)) {
+    localStorage.setItem(langStorageKey, currentLang);
   }
   updateLangUI(currentLang);
 
-  langToggleBtn?.addEventListener("click", () => {
-    const newLang = currentLang === "en" ? "de" : "en";
-    localStorage.setItem("lang", newLang);
+  const setLang = (newLang: string, persist: boolean) => {
+    if (persist) localStorage.setItem(langStorageKey, newLang);
     currentLang = newLang;
     updateLangUI(newLang);
-
-    // Dispatch event for other components to update
     window.dispatchEvent(new CustomEvent("lang-changed", { detail: newLang }));
+    // Keep the URL hash in sync on /routine so the link stays shareable.
+    if (isRoutinePage) {
+      const target = "#" + newLang;
+      if (window.location.hash !== target) {
+        history.replaceState(null, "", window.location.pathname + window.location.search + target);
+      }
+    }
+  };
+
+  langToggleBtn?.addEventListener("click", () => {
+    const idx = supportedLangs.indexOf(currentLang);
+    const newLang = supportedLangs[(idx + 1) % supportedLangs.length];
+    setLang(newLang, true);
 
     // If we are on a documentation page, redirect to the other language version
     if (window.location.pathname.includes("/docs/")) {
       const pathParts = window.location.pathname.split("/");
       // Assuming structure /docs/[lang]/[slug]
       if (pathParts[2] === "en" || pathParts[2] === "de") {
-        pathParts[2] = newLang;
+        pathParts[2] = newLang === "de" ? "de" : "en";
         window.location.pathname = pathParts.join("/");
       }
     }
   });
+
+  // Direct URL edits like /routine#es should switch the visible language.
+  if (isRoutinePage) {
+    window.addEventListener("hashchange", () => {
+      const next = hashLang();
+      if (next && next !== currentLang) setLang(next, false);
+    });
+  }
 
   // --- Theme Toggle Logic ---
   const themeToggleDarkIcon = document.getElementById("theme-toggle-dark-icon");
