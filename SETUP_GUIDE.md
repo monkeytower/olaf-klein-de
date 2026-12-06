@@ -84,18 +84,17 @@ To protect the contact form from spam using Cloudflare Turnstile:
 
 ---
 
-## 4. Coolify Deployment
+## 4. Cloudflare Pages Deployment
 
-1. **Set up Coolify**: Access your self-hosted Coolify instance.
-2. **Create New Project**: Name it `olaf-klein-de`.
-3. **Connect to GitHub**:
-   - Add your GitHub account if not done.
-   - Select the source repository: `olaf-klein-de`.
-4. **Configuration**:
-   - **Build Command**: `npm run build`
-   - **Install Command**: `npm install`
-   - **Output Directory**: `dist`
-5. **Environment Variables**:
-   - Add all required variables from your `.env` file (Google credentials, Keystatic secrets, and Turnstile keys).
-6. **Domain**: Configure your production domain (`olaf-klein.de`) in the project settings.
-7. **Deploy**: Click "Deploy" to build and start your application container. MacOS/Linux specific: Ensure your Docker configuration is correct on the server.
+The site runs on Cloudflare Pages (project `olaf-klein-de`). Pages are prerendered at build time;
+only `/api/*`, `/keystatic` and `/docs` run on the Pages worker.
+
+1. **Deploys**: every push to `main` (also Keystatic saves) runs `.github/workflows/deploy.yml`,
+   which builds the site and uploads `dist/` with `wrangler pages deploy`.
+2. **GitHub Actions settings** of the repository: secret `CLOUDFLARE_API_TOKEN` (Pages: Edit),
+   variables `CLOUDFLARE_ACCOUNT_ID` and `PUBLIC_TURNSTILE_SITE_KEY`.
+3. **Runtime secrets** on the Pages project (Settings → Variables and Secrets): `KEYSTATIC_GITHUB_CLIENT_ID`,
+   `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`,
+   `GMAIL_REFRESH_TOKEN`, `GMAIL_USER`, `TURNSTILE_SECRET_KEY`. Compatibility flag: `nodejs_compat`.
+4. **Local check of the production build**: `npm run build && npm start` (wrangler pages dev).
+

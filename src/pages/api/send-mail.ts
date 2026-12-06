@@ -1,11 +1,20 @@
 import type { APIRoute } from "astro";
-import { google } from "googleapis";
-import MailComposer from "nodemailer/lib/mail-composer";
+import { sendGmail } from "../../lib/gmail";
 
 // Force server-side functionality
 export const prerender = false;
 
-export const POST: APIRoute = async ({ request, redirect }) => {
+export const POST: APIRoute = async ({ request, locals }) => {
+  // On Cloudflare the project's secrets arrive as bindings; fall back to build/process env elsewhere.
+  const bindings = ((locals as any).runtime?.env ?? {}) as Record<string, string | undefined>;
+  const env = (...names: string[]): string | undefined => {
+    for (const name of names) {
+      const value = bindings[name] || (import.meta.env as Record<string, string | undefined>)[name] || (typeof process !== "undefined" ? process.env?.[name] : undefined);
+      if (value) return value;
+    }
+    return undefined;
+  };
+
   const data = await request.formData();
 
   // 1. Invisible Honeypot Security
@@ -27,11 +36,11 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   }
 
   try {
-    const clientId = import.meta.env.GMAIL_CLIENT_ID || import.meta.env.GOOGLE_CLIENT_ID || process.env.GMAIL_CLIENT_ID || process.env.GOOGLE_CLIENT_ID;
-    const clientSecret = import.meta.env.GMAIL_CLIENT_SECRET || import.meta.env.GOOGLE_CLIENT_SECRET || process.env.GMAIL_CLIENT_SECRET || process.env.GOOGLE_CLIENT_SECRET;
-    const refreshToken = import.meta.env.GMAIL_REFRESH_TOKEN || import.meta.env.GOOGLE_REFRESH_TOKEN || process.env.GMAIL_REFRESH_TOKEN || process.env.GOOGLE_REFRESH_TOKEN;
-    const user = import.meta.env.GMAIL_USER || import.meta.env.EMAIL_USER || process.env.GMAIL_USER || process.env.EMAIL_USER;
-    const to = import.meta.env.EMAIL_TO || process.env.EMAIL_TO || user;
+    const clientId = env("GMAIL_CLIENT_ID", "GOOGLE_CLIENT_ID");
+    const clientSecret = env("GMAIL_CLIENT_SECRET", "GOOGLE_CLIENT_SECRET");
+    const refreshToken = env("GMAIL_REFRESH_TOKEN", "GOOGLE_REFRESH_TOKEN");
+    const user = env("GMAIL_USER", "EMAIL_USER");
+    const to = env("EMAIL_TO") || user;
 
     if (!clientId || !clientSecret || !refreshToken || !user || !to) {
       console.error("Missing Environment Variables for Email Service");
@@ -50,7 +59,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
 
     // 1.5. Validate Cloudflare Turnstile
     const turnstileToken = data.get("cf-turnstile-response") as string;
-    const turnstileSecret = import.meta.env.TURNSTILE_SECRET_KEY || process.env.TURNSTILE_SECRET_KEY;
+    const turnstileSecret = env("TURNSTILE_SECRET_KEY");
 
     if (turnstileSecret && turnstileToken) {
       const turnstileVerify = await fetch(
@@ -79,18 +88,17 @@ export const POST: APIRoute = async ({ request, redirect }) => {
       });
     }
 
-    // 2. Authenticate with Gmail
-    const oAuth2Client = new google.auth.OAuth2(clientId, clientSecret);
-    oAuth2Client.setCredentials({ refresh_token: refreshToken });
-
-    // 3. Construct MIME Message
-    const mail = new MailComposer({
-      from: `"${name}" <${user}>`,
-      to: to,
-      replyTo: email,
-      subject: `New Message from ${name} (Olaf Klein Website)`,
-      text: `From: ${name} (${email})\n\n${message}`,
-      html: `
+    // 2. Build the MIME message and send it via the Gmail API
+    const result = await sendGmail(
+      { clientId, clientSecret, refreshToken },
+      {
+        from: user,
+        fromName: name,
+        to,
+        replyTo: email,
+        subject: `New Message from ${name} (Olaf Klein Website)`,
+        text: `From: ${name} (${email})\n\n${message}`,
+        html: `
         <div style="font-family: sans-serif; color: #333;">
           <h2>New Message from Website</h2>
           <p><strong>Name:</strong> ${name}</p>
@@ -99,30 +107,15 @@ export const POST: APIRoute = async ({ request, redirect }) => {
           <p>${message.replace(/\n/g, "<br/>")}</p>
         </div>
       `,
-    });
-
-    const messageBuffer = await mail.compile().build();
-    const encodedMessage = messageBuffer
-      .toString("base64")
-      .replace(/\+/g, "-")
-      .replace(/\//g, "_")
-      .replace(/=+$/, "");
-
-    // 4. Send via Gmail API
-    const gmail = google.gmail({ version: "v1", auth: oAuth2Client });
-    const result = await gmail.users.messages.send({
-      userId: "me",
-      requestBody: {
-        raw: encodedMessage,
-      },
-    });
+      }
+    );
 
     // 5. Success
     return new Response(
       JSON.stringify({
         success: true,
         message: "Message sent successfully!",
-        id: result.data.id,
+        id: result.id,
         timestamp: new Date().toISOString(),
       }),
       {
