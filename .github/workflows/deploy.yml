@@ -6,10 +6,12 @@ name: Deploy to Cloudflare Pages
 on:
   push:
     branches: [main]
+  # Pull requests only build (no upload).
+  pull_request:
   workflow_dispatch:
 
 concurrency:
-  group: pages-${{ github.ref_name }}
+  group: pages-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -31,6 +33,7 @@ jobs:
           PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
         run: npm run build
       - name: Deploy
+        if: github.event_name != 'pull_request'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
